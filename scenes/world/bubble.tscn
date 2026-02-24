@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://juf6l27par1"]
+
+[ext_resource type="Script" uid="uid://cxt5jqpyxs7ub" path="res://scenes/world/bubble.gd" id="1_fw54e"]
+[ext_resource type="Texture2D" uid="uid://bdxkukravuwqj" path="res://assets/sprites/bubble.jpg" id="2_hxdlk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g1m17"]
+radius = 5.0
+
+[node name="Bubble" type="Area2D" unique_id=1303404070]
+script = ExtResource("1_fw54e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1812792095]
+position = Vector2(21, 632)
+shape = SubResource("CircleShape2D_g1m17")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=141094340]
+position = Vector2(21, 632)
+scale = Vector2(0.038333353, 0.04111111)
+texture = ExtResource("2_hxdlk")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

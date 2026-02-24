@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ci34w7godd2bf"]
+
+[ext_resource type="Script" uid="uid://bumug3pl8yfe2" path="res://scenes/entities/player/player.gd" id="1_tk5el"]
+[ext_resource type="Texture2D" uid="uid://bk4m7juyf30p3" path="res://assets/sprites/e5e418c49240cdecf15db2445d10af33.webp" id="4_n3lu5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_635qg"]
+radius = 7.0
+height = 18.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l3o4k"]
+radius = 7.0
+height = 18.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1812323055]
+script = ExtResource("1_tk5el")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=497579805]
+position = Vector2(15.663334, 631.1206)
+scale = Vector2(0.014329428, 0.017813694)
+texture = ExtResource("4_n3lu5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1477358309]
+position = Vector2(16, 631)
+shape = SubResource("CapsuleShape2D_635qg")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=149191701]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=54745072]
+position = Vector2(16, 631)
+shape = SubResource("CapsuleShape2D_l3o4k")
+
+[connection signal="body_entered" from="HitBox" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]
